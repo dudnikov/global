@@ -1,0 +1,16 @@
+package ru.bitec.app.demo.lesson8.live
+
+import ru.bitec.app.gtk.eclipse.api.ApiFactory
+
+class Demo_Lesson8Thymeleaf_liveApi extends Demo_Lesson8Thymeleaf_liveDpi[Demo_Lesson8Thymeleaf_liveAro, Demo_Lesson8Thymeleaf_liveApi, Demo_Lesson8Thymeleaf_liveAta] {
+  override protected def entityAta: Demo_Lesson8Thymeleaf_liveAta = Demo_Lesson8Thymeleaf_liveAta
+}
+
+
+object Demo_Lesson8Thymeleaf_liveApi extends ApiFactory[java.lang.Long, Demo_Lesson8Thymeleaf_liveAro, Demo_Lesson8Thymeleaf_liveApi]
+
+class Demo_Lesson8Thymeleaf_liveAro extends Demo_Lesson8Thymeleaf_liveDro
+
+class Demo_Lesson8Thymeleaf_liveAta extends Demo_Lesson8Thymeleaf_liveDta[Demo_Lesson8Thymeleaf_liveAro, Demo_Lesson8Thymeleaf_liveApi, Demo_Lesson8Thymeleaf_liveAta]
+
+object Demo_Lesson8Thymeleaf_liveAta extends Demo_Lesson8Thymeleaf_liveAta

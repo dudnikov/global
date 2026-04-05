@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Lbr_Book" caption="Книга"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" caption="gid" type="basic" order="10" isVisible="true"
+              isReadOnly="true"/>
+
+        <attr name="sISBN" attribute-type="Varchar" caption="ISBN" order="20" type="basic" isMnemoCode="true"
+              isVisible="true"/>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="30" type="basic"
+              isHeadLine="true" isRequired="true" isVisible="true"/>
+
+        <attr name="idPublisher" attribute-type="Long" caption="Издатель" order="40" type="refObject"
+              ref.class="Lbr_Publisher" isVisible="true"/>
+        <attr name="idAuthor" attribute-type="Long" caption="Автор" order="50" type="refObject"
+              ref.class="Lbr_Author1" isVisible="true"/>
+        <attr name="idCatalog" attribute-type="Long" caption="Каталог" order="51" type="refObject"
+              ref.class="Lbr_Catalog" isVisible="true"/>
+
+        <attr name="nYear" attribute-type="Number" caption="Год издания" order="60" type="basic"
+              isVisible="true"/>
+        <attr name="nColPage" attribute-type="Number" caption="Кол-во страниц" order="70" type="basic"
+              isVisible="true"/>
+        <attr name="sDesc" attribute-type="Varchar" caption="Описание" order="80" type="basic" editorType="memo"
+              isVisible="true"/>
+
+    </attributes>
+</class>

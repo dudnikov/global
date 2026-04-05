@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      name="Demo_Lesson8Ref">
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Класс для урока 8 ссылочный">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gid" isVisible="false" editorType="edit"/>
+            <attr name="idLesson8" caption="Урок 8" isVisible="false" editorType="edit" order="10"/>
+            <attr name="idLesson8HL" caption="Урок 8" order="10.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idLesson8">
+                        <buttons lookup="true" openCard="true" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Demo_Lesson8"/>
+            </attr>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="List" editMode="notEdit">
+        <layout>
+           <tabComposer>
+               <frame>
+                   <grid/>
+               </frame>
+               <tabItems>
+                   <tabItem id="999" selection="Btk_AttachItemAvi" representation="List_VersionedAttach" caption="Прикрепленные файлы"/>
+               </tabItems>
+           </tabComposer>
+        </layout>
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+               <tabItems>
+                   <tabItem id="999" selection="Btk_AttachItemAvi" representation="List_VersionedAttach" caption="Прикрепленные файлы"/>
+               </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+    <representation name="Lookup" editMode="notEdit">
+        <attributes>
+            <attr name="id" caption="Идентификатор" order="10"/>
+            <attr name="sHeadLine" caption="Наименование" order="20"/>
+            <attr name="sMnemoCode" caption="Мнемокод" order="30"/>
+            <attr name="sMnemoCodeHeadLine" caption="Мнемокод и наименование" order="40"/>
+        </attributes>
+    </representation>
+
+    <representation name="Card_ObjectAttr" caption="Характеристики" doubleClickOperation.createFormMode=""
+                    editMode="edit">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <grid cardView="true"/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="bValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="dValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="idValueHL">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="sValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="nValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="sRequest" isVisible="false"/>
+            <attr name="sEditor" isVisible="false"/>
+        </attributes>
+    </representation>
+
+</view>

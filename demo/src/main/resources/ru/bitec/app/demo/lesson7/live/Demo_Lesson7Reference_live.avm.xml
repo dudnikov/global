@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson7Reference_live" th:extends="Demo_Lesson7Reference_live.dvm.xml">
+
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Справочник урока 7">
+        <filter name="Demo_Lesson7Reference_liveFilter">
+            <macros name="DefFltReferenceMacro">
+                <condition id="sCaption" logicalOperator="and" isExpression="true"
+                           expression="upper(t.sCaption) like upper('%'||:flt_sCaption||'%')">
+                    <filterAttr name="flt_sCaption" attribute-type="Varchar" caption="Наименование" order="10"/>
+                </condition>
+                <condition logicalOperator="and" id="shownotused"
+                           isExpression="true"
+                           expression="(:filter$flt_bShowNotUsed = 1
+                                           or
+                                        (coalesce(t.bnotactive,0) = 0
+                                         and (t.dexpirydate is null or t.dexpirydate > current_date)
+                                            )
+                                          )">
+                    <filterAttr name="flt_bShowNotUsed" attribute-type="Long" caption="Отображать неиспользуемые"
+                                isLastInLine="false" order="10" defaultValue="0" editorType="check"/>
+                </condition>
+            </macros>
+        </filter>
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gid" isVisible="false" editorType="edit"/>
+            <attr name="sCode" caption="Код" editorType="edit" order="10" isRequired="true"/>
+            <attr name="sCaption" caption="Наименование" editorType="edit" order="20" isRequired="true"/>
+            <attr name="sDescription" caption="Описание" editorType="memo" order="30"/>
+            <attr name="idTree" caption="Ссылка на дерево" isVisible="false" editorType="edit" order="40"/>
+            <attr name="idTreeHL" caption="Ссылка на дерево" order="40.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idTree">
+                        <buttons lookup="true" openCard="true" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Demo_Lesson7Tree_live"/>
+            </attr>
+            <attr name="bNotActive" caption="Не используется" editorType="check"/>
+            <attr name="dExpiryDate" caption="Дата окончания использования" editorType="datePick"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="List" editMode="edit">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollection_liveAvi" representation="List_gidSrc" caption="коллекция" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollection_liveAvi" representation="List_gidSrc" caption="коллекция" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+</view>

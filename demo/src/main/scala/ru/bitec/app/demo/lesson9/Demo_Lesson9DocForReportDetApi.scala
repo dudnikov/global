@@ -1,0 +1,17 @@
+package ru.bitec.app.demo.lesson9
+
+import ru.bitec.app.gtk.eclipse.api.ApiFactory
+
+class Demo_Lesson9DocForReportDetApi extends Demo_Lesson9DocForReportDetDpi[Demo_Lesson9DocForReportDetAro, Demo_Lesson9DocForReportDetApi, Demo_Lesson9DocForReportDetAta] {
+  override protected def entityAta: Demo_Lesson9DocForReportDetAta = Demo_Lesson9DocForReportDetAta
+
+}
+
+
+object Demo_Lesson9DocForReportDetApi extends ApiFactory[java.lang.Long, Demo_Lesson9DocForReportDetAro, Demo_Lesson9DocForReportDetApi]
+
+class Demo_Lesson9DocForReportDetAro extends Demo_Lesson9DocForReportDetDro
+
+class Demo_Lesson9DocForReportDetAta extends Demo_Lesson9DocForReportDetDta[Demo_Lesson9DocForReportDetAro, Demo_Lesson9DocForReportDetApi, Demo_Lesson9DocForReportDetAta]
+
+object Demo_Lesson9DocForReportDetAta extends Demo_Lesson9DocForReportDetAta

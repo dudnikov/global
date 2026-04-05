@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--suppress JpaConfigDomFacetInspection -->
+<persistence xmlns="http://java.sun.com/xml/ns/persistence" version="2.0">
+    <persistence-unit name="pgdev">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <!--            <property name="eclipselink.session.customizer" value="ru.bitec.app.gtk.eclipse.rdb.RDBSessionCustomizer"/>-->
+            <property name="eclipselink.jdbc.batch-writing" value="jdbc"/>
+            <property name="eclipselink.jdbc.batch-writing.size" value="500"/>
+            <!-- Набор св-в необходим, что бы работали тесты -->
+            <property name="eclipselink.jdbc.url" value="jdbc:postgresql://localhost:5432/trainingDb"/>
+            <property name="eclipselink.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="eclipselink.jdbc.user" value="globaluser"/>
+            <property name="eclipselink.jdbc.password" value="globaluser"/>
+            <!-- -->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <persistence-unit name="derby">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <!--<property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>-->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="javax.persistence.jdbc.driver" value="org.apache.derby.jdbc.EmbeddedDriver"></property>
+            <property name="javax.persistence.jdbc.url" value="jdbc:derby:C:\global3db\derby\global4\;create=true;"></property>
+        </properties>
+    </persistence-unit>
+
+    <persistence-unit name="h2">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <!--<property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>-->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.weaving" value="static"/>
+            <property name="javax.persistence.jdbc.user" value="sa"></property>
+            <property name="javax.persistence.jdbc.password" value=""></property>
+            <property name="javax.persistence.jdbc.driver" value="org.h2.Driver"></property>
+            <property name="javax.persistence.jdbc.url" value="jdbc:h2:c:\Global3db\h2\global4;AUTO_SERVER=TRUE"></property>
+
+            <!--<property name="eclipselink.jdbc.connector" value="ru.bitec.engine.session.EclipseLinkDbConnectorImpl"/>-->
+        </properties>
+    </persistence-unit>
+
+    <persistence-unit name="ora_devbtk">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <properties>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <!--<property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>-->
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.weaving" value="static"/>
+            <property name="javax.persistence.jdbc.user" value="btk"></property>
+            <property name="javax.persistence.jdbc.password" value="btk"></property>
+            <property name="javax.persistence.jdbc.driver" value="oracle.jdbc.driver.OracleDriver"></property>
+            <property name="javax.persistence.jdbc.url" value="jdbc:oracle:oci:@DEVBTK"></property>
+
+            <!--<property name="eclipselink.jdbc.connector" value="ru.bitec.engine.session.EclipseLinkDbConnectorImpl"/>-->
+        </properties>
+    </persistence-unit>
+
+</persistence>

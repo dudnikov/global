@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson4Doc" caption="Документ для 4 урока"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="document">
+    <mixins>
+        <mixin name="Demo_Lesson4Mixin" isDpiManaged="true"/>
+    </mixins>
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sNumDoc" attribute-type="Varchar" caption="№" type="basic" order="10" isVisible="true"
+              isCopyInCopyObject="false" isHeadLine="true"/>
+        <attr name="dDoc" attribute-type="Date" caption="Дата" order="20" type="basic" isVisible="true"
+              isHeadLine="true" editorType="datePick" defaultValue="sysdate" isCopyInCopyObject="false"/>
+        <attr name="nMass" attribute-type="Number" caption="Общая масса" order="30" type="basic" isVisible="true"/>
+        <attr name="idPerson" attribute-type="Long" type="refObject" caption="Физ. лицо" ref.class="Bs_Person" order="40" isVisible="true"/>
+    </attributes>
+    <collections>
+        <collection cascadeOnDelete="true" name="Demo_Lesson4Coll" ref.attr="idDoc"/>
+    </collections>
+</class>

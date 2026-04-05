@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      name="Demo_Lesson4Mixin">
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Миксин для 4 урока">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="gidRef" isVisible="false" editorType="edit" order="0"/>
+            <attr name="sNumDoc" caption="№" editorType="edit" order="10"/>
+            <attr name="dDoc" caption="Дата документа" editorType="datePick" order="20"/>
+            <attr name="idClass" caption="Идентификатор класса" isVisible="false" editorType="edit"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="List" editMode="notEdit">
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+            </simpleComposer>
+        </layout>
+    </representation>
+
+    <representation name="Lookup" editMode="notEdit">
+        <attributes>
+            <attr name="id" caption="Идентификатор" order="10"/>
+            <attr name="sHeadLine" caption="Наименование" order="20"/>
+            <attr name="sMnemoCode" caption="Мнемокод" order="30"/>
+            <attr name="sMnemoCodeHeadLine" caption="Мнемокод и наименование" order="40"/>
+        </attributes>
+    </representation>
+
+</view>

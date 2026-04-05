@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson8ThymeleafTemplate">
+    <representation name="CardTemplate" th:fragment="CardTemplate">
+        <layout>
+            <simpleComposer>
+                <frame>
+                    <card>
+                        <layout>
+                            <vSection caption="Шаблон другой выборки">
+                                <attr name="sCode"/>
+                                <attr name="sCaption"/>
+                                <attr name="bNotActive"/>
+                                <attr name="dExpiryDate"/>
+                            </vSection>
+                        </layout>
+                    </card>
+                </frame>
+            </simpleComposer>
+        </layout>
+    </representation>
+    <representation name="CardAdditionalAttrsTemplate">
+        <attributes th:fragment="CardAdditionalAttrsTemplate">
+            <attr name="nNum" caption="Число" order="100"/>
+            <attr name="bBool" caption="Логический" order="110" editorType="check"/>
+            <attr name="sString" caption="Строка" order="120"/>
+        </attributes>
+    </representation>
+
+</view>

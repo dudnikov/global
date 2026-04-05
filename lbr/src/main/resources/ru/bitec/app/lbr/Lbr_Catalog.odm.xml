@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Lbr_Catalog" caption="Каталог"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference"
+       viewOptions.classType="tree" viewOptions.classParentAttribute="idParent">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+
+        <attr name="idParent" attribute-type="Long" caption="Предок" order="10" type="refObject"
+              ref.class="Lbr_Catalog" isVisible="false"/>
+
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="20" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="30" isHeadLine="true" type="basic"
+              isRequired="true" isVisible="true"/>
+
+    </attributes>
+</class>

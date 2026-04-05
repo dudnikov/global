@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson6" th:extends="Demo_Lesson6.dvm.xml">
+    <representation name="List">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid isMultiSelectEnabled="true"/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Btk_ObjectGroupAvi" representation="List_Tab" caption="Группы и характеристики" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+    <representation name="Card">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <card/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Btk_ObjectGroupAvi" representation="List_Tab" caption="Группы и характеристики" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+</view>

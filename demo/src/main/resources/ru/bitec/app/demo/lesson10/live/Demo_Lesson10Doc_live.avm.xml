@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson10Doc_live" th:extends="Demo_Lesson10Doc_live.dvm.xml">
+    <representation name="Default">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson10VCollection_liveAvi" representation="List_gidSrc" caption="Позиции" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+</view>

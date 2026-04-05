@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<entity-mappings xmlns="http://www.eclipse.org/eclipselink/xsds/persistence/orm">
+    <package>ru.bitec.app.demo.lesson4</package>
+    <entity class="Demo_Lesson4ANDim" access="FIELD">
+        <customizer class="ru.bitec.app.gtk.eclipse.customization.GtkDescriptorCustomizer"/>
+        <table name="DEMO_LESSON4ANDIM"/>
+        <index name="idx_Demo_Lesson4ANDim_gid" table="DEMO_LESSON4ANDIM" unique="true">
+            <column-name>gid</column-name>
+        </index>
+        <index name="idx_Demo_Lesson4ANDim_sIdExt_dz" table="DEMO_LESSON4ANDIM" unique="true">
+            <column-name>sIdExt_dz</column-name>
+        </index>
+        <optimistic-locking type="SELECTED_COLUMNS">
+            <selected-column name="NVERSION_DZ"/>
+        </optimistic-locking>
+        <cache isolation="ISOLATED"/>
+        <attributes>
+            <id name="id" attribute-type="Long">
+                <generated-value strategy="SEQUENCE" generator="DEMO_LESSON4ANDIM-generator"/>
+                <sequence-generator name="DEMO_LESSON4ANDIM-generator" sequence-name="DEMO_LESSON4ANDIM_SEQ"/>
+            </id>
+            <basic name="idClass" attribute-type="Long"/>
+            <basic name="gid" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sCode" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sCaption" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sDescription" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="dDate" attribute-type="java.util.Date"/>
+            <basic name="bNotActive" attribute-type="java.math.BigDecimal">
+                <column precision="1" scale="0"/>
+            </basic>
+            <basic name="dExpiryDate" attribute-type="java.util.Date"/>
+            <basic name="sCode_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sCodeBMs_dz" attribute-type="java.math.BigDecimal">
+                <column precision="1" scale="0"/>
+            </basic>
+            <basic name="sCodeidVer_dz" attribute-type="Long"/>
+            <basic name="nVersion_dz" attribute-type="Long"/>
+            <basic name="idLockUnit_dz" attribute-type="Long"/>
+            <basic name="gidRoot_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sHeadLine_dz" attribute-type="String">
+                <column length="512"/>
+            </basic>
+            <basic name="sMnemoCode_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sCreateUser_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="sModifyUser_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="dModifyDate_dz" attribute-type="java.util.Date"/>
+            <basic name="dCreateDate_dz" attribute-type="java.util.Date"/>
+            <basic name="jObjAttrs_dz" attribute-type="String">
+                <convert converter="ru.bitec.gtk.core.pg.JsonbConverter"/>
+            </basic>
+            <basic name="jSign_dz" attribute-type="String">
+                <convert converter="ru.bitec.gtk.core.pg.JsonbConverter"/>
+            </basic>
+            <basic name="jSig_dz" attribute-type="String">
+                <convert converter="ru.bitec.gtk.core.pg.JsonbConverter"/>
+            </basic>
+            <basic name="jSysData_dz" attribute-type="String">
+                <convert converter="ru.bitec.gtk.core.pg.JsonbConverter"/>
+            </basic>
+            <basic name="sIdExt_dz" attribute-type="String">
+                <column length="254"/>
+            </basic>
+            <basic name="jIdExt_dz" attribute-type="String">
+                <convert converter="ru.bitec.gtk.core.pg.JsonbConverter"/>
+            </basic>
+            <basic name="sBoPath_dz" attribute-type="String">
+                <column length="4000"/>
+            </basic>
+            <one-to-many name="btk_Object" target-entity="ru.bitec.app.btk.Btk_Object" fetch="LAZY" attribute-type="java.util.List">
+                <join-column name="gidRef" referenced-column-name="gid"/>
+            </one-to-many>
+        </attributes>
+    </entity>
+</entity-mappings>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<apps>
+    <apps>
+        <!--<app mainSelection="Lbr_MainMenuAvi" caption="Наименование приложения"    imageIndex="1"/>-->
+        <app mainSelection="Lbr_MainMenuAvi" caption="Управление библиотекой"    imageIndex="6"/>
+    </apps>
+</apps>
+       

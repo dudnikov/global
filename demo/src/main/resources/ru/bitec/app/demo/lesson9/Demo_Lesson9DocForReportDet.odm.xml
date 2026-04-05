@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson9DocForReportDet"
+       caption="Демонстрационная коллекция"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="collection">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="idDoc" attribute-type="Long" caption="Тестовый документ" order="10" type="refObject" isVisible="false" genListCollectionRep="true" ref.class="Demo_Lesson9DocForReport"/>
+
+        <attr name="sNumber" attribute-type="Varchar" caption="Порядковый номер" order="15" type="autoNum" isReadOnly="true"
+              isCopyInCopyObject="false">
+            <autonum id="1">
+                <dimension name="idDoc" attr="idDoc" order="1"/>
+            </autonum>
+        </attr>
+
+        <attr name="sBook" attribute-type="Varchar" caption="Книга" order="20" type="basic" isVisible="true"/>
+        <attr name="nQty" attribute-type="Number" caption="Кол-во" order="70" type="basic" isVisible="true"/>
+        <attr name="nPrice" attribute-type="Number" caption="Цена" order="80" type="basic" isVisible="true" editorType="currency"/>
+        <attr name="nSum" attribute-type="Number" caption="Сумма" order="90" type="basic" isVisible="true" editorType="currency"/>
+
+    </attributes>
+</class>

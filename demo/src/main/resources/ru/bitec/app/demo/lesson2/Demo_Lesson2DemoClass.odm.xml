@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson2DemoClass" caption="Демонстрационный класс"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="5" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sTestString" attribute-type="Varchar" caption="Текстовое поле" order="10" type="basic" isVisible="true"/>
+        <attr name="nTestNumber" attribute-type="Number" caption="Числовое значение" type="basic" order="20"/>
+        <attr name="idTestLink" attribute-type="Long" caption="Ссылка" type="refObject" ref.class="Btk_Class" order="30"/>
+        <attr name="dTestDate" attribute-type="Date" caption="Дата" type="basic" editorType="datePick" order="40"/>
+        <attr name="bTestCheckBox" attribute-type="Number" caption="CheckBox" type="basic" editorType="check" defaultValue="0" order="50">
+            <booleanColumn/>
+        </attr>
+    </attributes>
+</class>

@@ -1,0 +1,12 @@
+repositories:
+  - name: ivy-global
+    url: "https://repo.global-system.ru/artifactory/ivy"
+    isMavenCompatible: false
+    ivyPattern: "[organisation]/[module]-[revision]/ivy.xml"
+    artifactPattern: "[organisation]/[module]-[revision]/[artifact]-[revision].[ext]"
+  - name: maven-global
+    url: "https://repo.global-system.ru/artifactory/libs-release"
+  - name: app-global
+    url: "https://repo.global-system.ru/artifactory/build-kit"
+    isBase: true
+    isLoginRequired: true

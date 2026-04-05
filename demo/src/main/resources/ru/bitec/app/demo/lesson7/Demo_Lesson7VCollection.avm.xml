@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson7VCollection" th:extends="Demo_Lesson7VCollection.dvm.xml">
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Коллекция переменной ссылочности для урока 7">
+        <filter name="Demo_Lesson7VCollectionFlt">
+            <macros name="FltMacro">
+                <condition id="sComment" logicalOperator="and">
+                    <filterAttr name="flt_sComment" attribute-type="Varchar" caption="Комментарий" order="10"/>
+                </condition>
+            </macros>
+        </filter>
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gidSrc" caption="Мастер" isVisible="false" editorType="edit" order="10"/>
+            <attr name="idReference" caption="Справочник" isVisible="false" editorType="edit" order="20" isReadOnly="true"/>
+            <attr name="idReferenceHL" caption="Справочник" order="20.2" isReadOnly="true">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idReference">
+                        <buttons lookup="true" openCard="true" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Demo_Lesson7Reference"/>
+            </attr>
+            <attr name="sComment" caption="Комментарий" editorType="edit" order="30"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+
+    <representation name="List_gidSrc" editMode="notEdit">
+    </representation>
+</view>

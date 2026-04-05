@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson3Reference" th:extends="Demo_Lesson3Reference.dvm.xml">
+
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Справочник урока 3">
+        <filter name="Demo_Lesson3ReferenceFilter">
+            <macros name="DefFltReferenceMacro">
+                <condition logicalOperator="and" id="shownotused"
+                           isExpression="true"
+                           expression="(:filter$flt_bShowNotUsed = 1
+                                           or
+                                        (coalesce(t.bnotactive,0) = 0
+                                         and (t.dexpirydate is null or t.dexpirydate > current_date)
+                                            )
+                                          )">
+                    <filterAttr name="flt_bShowNotUsed" attribute-type="Long" caption="Отображать неиспользуемые"
+                                isLastInLine="false" order="10" defaultValue="0" editorType="check"/>
+                </condition>
+            </macros>
+        </filter>
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gid" isVisible="false" editorType="edit"/>
+            <attr name="sCode" caption="Код" editorType="edit" order="10" isRequired="true"/>
+            <attr name="sCaption" caption="Наименование" editorType="edit" order="20" isRequired="true"/>
+            <attr name="sDescription" caption="Описание" editorType="memo" order="30"/>
+            <attr name="nAttr" caption="Числовой атрибут" editorType="edit" order="40"/>
+            <attr name="bAttr" caption="Логический атрибут" editorType="check" order="50"/>
+            <attr name="dAttr" caption="Дата" editorType="calendar" order="60"/>
+            <attr name="idRefAttr" caption="Ссылочный атрибут" isVisible="false" editorType="edit" order="70"/>
+            <attr name="idRefAttrMC" caption="Ссылочный атрибут" order="70.1" isLastInLine="false">
+                <card isControlWidthFixed="true" controlWidth="25"/>
+            </attr>
+            <attr name="idRefAttrHL" caption="Ссылочный атрибут" order="70.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idRefAttr">
+                        <buttons lookup="true" openCard="true" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Demo_Lesson3RefClass"/>
+            </attr>
+            <attr name="sText" caption="Тест атрибута" order="80"/>
+            <attr name="bNotActive" caption="Не используется" editorType="check"/>
+            <attr name="dExpiryDate" caption="Дата окончания использования" editorType="datePick"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <card>
+                        <layout>
+                            <vBox>
+                                <vGroup caption="Заголовок vGroup">
+                                    <hBox>
+                                        <vBox>
+                                            <attr name="sCode"/>
+                                            <attr name="nAttr"/>
+                                        </vBox>
+                                        <vBox>
+                                            <attr name="sCaption"/>
+                                            <attr name="bAttr"/>
+                                        </vBox>
+                                    </hBox>
+                                </vGroup>
+                                <hBox>
+                                    <attr name="dAttr"/>
+                                    <attr name="idRefAttrMC"/>
+                                    <attr name="idRefAttrHL"/>
+                                </hBox>
+                                <hBox>
+                                    <attr name="sDescription"/>
+                                    <attr name="sText"/>
+                                </hBox>
+                            </vBox>
+                        </layout>
+                    </card>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <levelGroups>
+            <levelGroup name="left"/>
+            <levelGroup name="right"/>
+        </levelGroups>
+        <bandGroups>
+            <bandGroup name="head" caption="Заголовок"/>
+        </bandGroups>
+        <attributes>
+
+
+            <attr name="sCode" caption="Код" order="10" isRequired="true" isLastInLine="false" levelGroup="left"
+                  bandGroup="head"/>
+            <attr name="sCaption" caption="Наименование" order="20" isRequired="true" levelGroup="right"
+                  bandGroup="head"/>
+            <attr name="nAttr" caption="Числовой атрибут" editorType="edit" order="30" isLastInLine="false" levelGroup="left"
+                  bandGroup="head"/>
+            <attr name="bAttr" caption="Логический атрибут" editorType="check" order="40" levelGroup="right"
+                  bandGroup="head"/>
+            <attr name="dAttr" caption="Дата" editorType="calendar" order="50" isLastInLine="false"/>
+            <attr name="idRefAttrMC" caption="Ссылочный атрибут" order="60.1" isLastInLine="false">
+                <card isControlWidthFixed="true" controlWidth="25"/>
+            </attr>
+            <attr name="idRefAttrHL" caption="Ссылочный атрибут" order="60.2">
+                <editor>
+                    <lookup changeableAttr="idRefAttr" lookupQuery="gtk-Demo_Lesson3RefClassAvi#Lookup"
+                            lookupKeyAttr="id" lookupListAttr="sHeadLine"/>
+                </editor>
+                <ref class="Demo_Lesson3RefClass"/>
+            </attr>
+
+
+            <attr name="sDescription" caption="Описание" editorType="memo" order="70" isLastInLine="false"/>
+            <attr name="sText" caption="Тест атрибута" editorType="memo" order="80"/>
+            <attr name="bNotActive" caption="Не используется" editorType="check" isVisible="false"/>
+            <attr name="dExpiryDate" caption="Дата окончания использования" editorType="datePick" isVisible="false"/>
+        </attributes>
+    </representation>
+
+    <representation name="List_ByRef" caption="Список по ссылке" editMode="readOnly">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="idRefAttrMC" caption="Ссылочный атрибут" order="60.1" isVisible="false"/>
+            <attr name="idRefAttrHL" caption="Ссылочный атрибут" order="60.2" isVisible="false"/>
+
+        </attributes>
+    </representation>
+
+</view>

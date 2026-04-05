@@ -1,0 +1,16 @@
+package ru.bitec.app.demo.lesson3.live
+
+import ru.bitec.app.gtk.eclipse.api.ApiFactory
+
+class Demo_Lesson3Reference_liveApi extends Demo_Lesson3Reference_liveDpi[Demo_Lesson3Reference_liveAro, Demo_Lesson3Reference_liveApi, Demo_Lesson3Reference_liveAta] {
+  override protected def entityAta: Demo_Lesson3Reference_liveAta = Demo_Lesson3Reference_liveAta
+}
+
+
+object Demo_Lesson3Reference_liveApi extends ApiFactory[java.lang.Long, Demo_Lesson3Reference_liveAro, Demo_Lesson3Reference_liveApi]
+
+class Demo_Lesson3Reference_liveAro extends Demo_Lesson3Reference_liveDro
+
+class Demo_Lesson3Reference_liveAta extends Demo_Lesson3Reference_liveDta[Demo_Lesson3Reference_liveAro, Demo_Lesson3Reference_liveApi, Demo_Lesson3Reference_liveAta]
+
+object Demo_Lesson3Reference_liveAta extends Demo_Lesson3Reference_liveAta

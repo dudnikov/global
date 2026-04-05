@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Lbr_Publisher" th:extends="Lbr_Publisher.dvm.xml">
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <tabItems isVisible="true" selection="gtk-Btk_ObjectTypeTabAvi"
+                          representation="List_Tab"
+                          selection.selectionAttr="SSELECTIONNAME"
+                          selection.representationAttr="SREPRESENTATIONNAME"
+                          selection.captionAttr="SCAPTION"
+                          selection.imageIndexAttr="NIMAGE"
+                          selection.paramsAttr="JSONPARAMS"
+                />
+            </tabComposer>
+        </layout>
+    </representation>
+</view>

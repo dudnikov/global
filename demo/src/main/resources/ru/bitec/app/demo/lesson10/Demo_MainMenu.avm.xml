@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      name="Demo_MainMenu">
+
+    <representation name="Default">
+        <layout>
+            <simpleComposer>
+                <frame caption="Приложение 10 урока">
+                    <grid/>
+                </frame>
+
+            </simpleComposer>
+        </layout>
+
+        <attributes>
+            <attr name="ID" caption="Идентификатор" isVisible="false"/>
+            <attr name="IDACCESSGROUP#" caption="Группа доступа" isVisible="false"/>
+            <attr name="dGlobalCurrentDate" caption="Дата" editorType="datePick" order="40"/>
+            <attr name="idGlobalDepOwner" caption="Организация" isVisible="false" order="40"/>
+            <attr name="idGlobalDepOwner_HL" caption="Организация" order="40.2">
+                <editor>
+                    <lookup lookupQuery="gtk-ru.bitec.app.bs.Bs_DepOwnerAvi#LookUp"
+                            changeableAttr="idGlobalDepOwner" isLookupLazyLoad="true"
+                            lookupKeyAttr="id" lookupListAttr="sHeadLine" isResetButtonVisible="true"/>
+                </editor>
+                <ref class="Bs_DepOwner"/>
+            </attr>
+            <attr name="dGlobalBeginDate" caption="Период с" editorType="datePick" order="50" isLastInLine="true"/>
+            <attr name="dGlobalEndDate" caption="по" editorType="datePick" order="60" isLastInLine="true"/>
+            <attr name="idGlobalPrj" caption="Проект" isVisible="false" order="70"/>
+            <attr name="idGlobalPrj_HL" caption="Проект" order="70.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idGlobalPrj">
+                        <buttons lookup="true" openCard="false" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Bs_Prj"/>
+            </attr>
+            <attr name="idGlobalPrjVer" caption="Заказ" isVisible="false" order="80"/>
+            <attr name="idGlobalPrjVer_HL" caption="Заказ" order="80.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idGlobalPrjVer">
+                        <buttons lookup="true" openCard="false" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Bs_PrjVer"/>
+            </attr>
+        </attributes>
+
+    </representation>
+
+</view>
+

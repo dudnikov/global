@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson4Mixin" caption="Миксин для 4 урока"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="mixin">
+    <attributes>
+        <attr name="gidRef" attribute-type="Varchar" type="basic" isVisible="false" order="0"/>
+        <attr name="sNumDoc" attribute-type="Varchar" caption="№" type="basic" order="10" isVisible="true"/>
+        <attr name="dDoc" attribute-type="Date" caption="Дата документа" order="20" type="basic" editorType="datePick"/>
+    </attributes>
+</class>

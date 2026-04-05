@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      name="Demo_Lesson3RefClass_live">
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Класс для ссылки урока 3">
+        <filter name="Demo_Lesson3RefClass_liveFilter">
+            <macros name="DefFltReferenceMacro">
+                <condition logicalOperator="and" id="shownotused"
+                           isExpression="true"
+                           expression="(:filter$flt_bShowNotUsed = 1
+                                           or
+                                        (coalesce(t.bnotactive,0) = 0
+                                         and (t.dexpirydate is null or t.dexpirydate > current_date)
+                                            )
+                                          )">
+                    <filterAttr name="flt_bShowNotUsed" attribute-type="Long" caption="Отображать неиспользуемые"
+                                isLastInLine="false" order="10" defaultValue="0" editorType="check"/>
+                </condition>
+            </macros>
+        </filter>
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gid" isVisible="false" editorType="edit"/>
+            <attr name="sCode" caption="Код" editorType="edit" order="10" isRequired="true"/>
+            <attr name="sCaption" caption="Наименование" editorType="edit" order="20" isRequired="true"/>
+            <attr name="sDescription" caption="Описание" editorType="memo" order="30"/>
+            <attr name="bNotActive" caption="Не используется" editorType="check"/>
+            <attr name="dExpiryDate" caption="Дата окончания использования" editorType="datePick"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="List" editMode="notEdit">
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+            </simpleComposer>
+        </layout>
+    </representation>
+
+    <representation name="Lookup" editMode="notEdit">
+        <attributes>
+            <attr name="id" caption="Идентификатор" order="10"/>
+            <attr name="sHeadLine" caption="Наименование" order="20"/>
+            <attr name="sMnemoCode" caption="Мнемокод" order="30"/>
+            <attr name="sMnemoCodeHeadLine" caption="Мнемокод и наименование" order="40"/>
+        </attributes>
+    </representation>
+
+    <representation name="Card_ObjectAttr" caption="Характеристики" doubleClickOperation.createFormMode=""
+                    editMode="edit">
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="false">
+                    <grid cardView="true"/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="bValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="dValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="idValueHL">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="sValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="nValue" isVisible="false">
+                <editor editorTypeAttr="sEditor"/>
+            </attr>
+            <attr name="sRequest" isVisible="false"/>
+            <attr name="sEditor" isVisible="false"/>
+        </attributes>
+    </representation>
+
+</view>

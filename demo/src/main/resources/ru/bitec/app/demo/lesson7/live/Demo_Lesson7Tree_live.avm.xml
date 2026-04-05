@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson7Tree_live" th:extends="Demo_Lesson7Tree_live.dvm.xml">
+
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollection_liveAvi" representation="List_gidSrc" caption="коллекция" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+    <representation name="Tree" editMode="notEdit">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <tree idAttr="id" idParentAttr="idParent"/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollection_liveAvi" representation="List_gidSrc" caption="коллекция" id="10"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+        <attributes>
+            <attr name="nRef" caption="кол-во" order="35"/>
+        </attributes>
+    </representation>
+</view>

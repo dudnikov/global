@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="main" pageWidth="1850" pageHeight="850" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="1850" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="c72f96d9-38c2-435f-af49-97a4a2b29c57">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="687"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sormovo"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="net.sf.jasperreports.export.graphics2d.zoom.ratio" value="1.33"/>
+	<property name="net.sf.jasperreports.export.graphics2d.white.page.background" value="false"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50" isBold="false"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Times New Roman" fontSize="18" isBold="false"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14" isBold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#F0EFEF"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="PieChartDataset" uuid="39581794-7f4c-48d6-8f6a-b421776f515c"/>
+	<parameter name="PSDATE" class="java.lang.String"/>
+	<parameter name="PSSERNUMBER" class="java.lang.String"/>
+	<parameter name="PSDBEGIN" class="java.lang.String"/>
+	<parameter name="PSDENG" class="java.lang.String"/>
+	<parameter name="PSFIO" class="java.lang.String"/>
+	<parameter name="IDDOC" class="java.lang.Long"/>
+	<parameter name="IDDOCDATE" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select 1]]>
+	</queryString>
+	<detail>
+		<band height="850">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<rectangle radius="90">
+				<reportElement x="20" y="11" width="1820" height="825" uuid="c3576950-51d0-4f2e-a01b-f52a2f8f483a"/>
+				<graphicElement>
+					<pen lineWidth="13.0"/>
+				</graphicElement>
+			</rectangle>
+			<image>
+				<reportElement x="53" y="43" width="376" height="366" uuid="14b9bb91-44bc-4948-bb96-0e4bd248335c"/>
+				<imageExpression><![CDATA["logo.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement style="SubTitle" x="390" y="184" width="1423" height="150" forecolor="#000000" uuid="8e2d5486-e714-4016-837e-757b27b84c44"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Calibri" size="100" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ООО "Библиотека"]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="43" y="424" width="1790" height="140" forecolor="#FFFFFF" backcolor="#000000" uuid="3b623151-216d-40c2-a55e-6aa583143841"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Calibri" size="110" isBold="true"/>
+				</textElement>
+				<text><![CDATA[СВЕДЕНИЯ О СЕРТИФИКАТЕ ЭП]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="40" y="557" width="420" height="90" forecolor="#000000" uuid="66c8b29a-9e6f-4b69-874e-f99b0afbe37c"/>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="60" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Сертификат:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="460" y="556" width="1360" height="90" isPrintWhenDetailOverflows="true" uuid="72098d08-5bbe-46bb-bdb9-15e9544f82f4">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="60"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{PSSERNUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="735" width="1670" height="90" isPrintWhenDetailOverflows="true" uuid="c588c12f-23e8-4c99-ad4b-890e547ca2ee">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="60"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Кому выдан: " +$P{PSFIO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="645" width="1720" height="90" isPrintWhenDetailOverflows="true" uuid="ee3ad4cf-14fa-4283-b4c3-88c5657feedb">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="60"/>
+				</textElement>
+				<textFieldExpression><![CDATA[IF($P{PSDENG} != "","Действителен с:  " +$P{PSDBEGIN}+" по "+$P{PSDENG},"Действителен с:  " +$P{PSDBEGIN})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="390" y="346" width="1423" height="100" isPrintWhenDetailOverflows="true" uuid="ad963deb-f650-4aa1-af56-c5a56323d50d">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="60"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Подписано  "+$P{PSDATE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="SubTitle" x="390" y="40" width="1448" height="143" forecolor="#000000" uuid="4a9c8ade-ed4f-4cbe-aaf1-804a7c73218e"/>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="70" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Документ подписан электронной подписью]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

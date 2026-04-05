@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<apps>
+    <app mainSelection="Demo_MainMenuAvi" caption="Демонстрационное приложение 10 урока" imageIndex="2"/>
+    <app mainSelection="Demo_Lesson2MainMenuAvi" caption="Демонстрационное приложение 2 урока"    imageIndex="1"/>
+</apps>
+       

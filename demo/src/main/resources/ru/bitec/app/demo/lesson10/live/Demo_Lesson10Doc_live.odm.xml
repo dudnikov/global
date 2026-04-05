@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson10Doc_live" caption="Урок 10. Документ (live)"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="document">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="10" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="idObjectType" attribute-type="Long" caption="Тип" order="50" type="refObject" isVisible="true"
+              ref.class="Btk_ObjectType" isHeadLine="true"/>
+        <attr name="idState" attribute-type="Long" caption="Состояние" order="70"
+              type="refObject" ref.class="Btk_ClassState"/>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="20" isHeadLine="true" type="basic"
+              isRequired="true" isVisible="true"/>
+    </attributes>
+    <collections>
+        <var-collection name="Demo_Lesson10VCollection_live" ref.attr="gidSrc"/>
+    </collections>
+    <dbData>
+        <script name="dataInstall" version="2">
+            <install>Demo_Lesson10Doc_liveApi.dataInstall()</install>
+        </script>
+        <script name="generatePrimaryData" version="3">
+            <install>Demo_Lesson10Doc_liveApi.generatePrimaryData()</install>
+        </script>
+    </dbData>
+</class>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson4ANDim"
+       caption="Автонумерация с разрезами для 4 урока"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="10" isMnemoCode="true" type="autoNum"
+              isVisible="true">
+            <autonum isHoleFill="true">
+                <mask>toString(self.dDate(),\"dd.MM.yyyy\") + \"-\" + counter</mask>
+                <dimension name="dDate_dim" attr="dDate" order="20">
+                    <expression>truncDate(dimValue)</expression>
+                </dimension>
+            </autonum>
+        </attr>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="20" isHeadLine="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sDescription" attribute-type="Varchar" caption="Описание" order="30" type="basic" editorType="memo"
+              isVisible="true"/>
+        <attr name="dDate" attribute-type="Date" caption="Дата" order="20" type="basic" isVisible="true"
+              editorType="datePick" isCopyInCopyObject="false"/>
+    </attributes>
+</class>

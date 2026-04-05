@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--suppress JpaConfigDomFacetInspection --><persistence xmlns="http://java.sun.com/xml/ns/persistence" version="2.0">
+    <persistence-unit name="all">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <mapping-file>ru/bitec/app/demo/lesson4/Demo_Lesson4AN.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson4/Demo_Lesson4ANDim.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson4/Demo_Lesson4Doc.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson4/Demo_Lesson4Mixin.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson4/Demo_Lesson4Coll.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/live/Demo_Lesson3RefClass_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/live/Demo_Lesson3Reference_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/live/Demo_Lesson3Tree_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/Demo_Lesson3RefClass.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/Demo_Lesson3Reference.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson3/Demo_Lesson3Tree.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson6/Demo_Lesson6.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson6/Demo_Lesson6_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/Demo_Lesson7Reference.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/Demo_Lesson7Tree.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/Demo_Lesson7TreeDenorm.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/Demo_Lesson7VCollection.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/live/Demo_Lesson7Reference_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/live/Demo_Lesson7Tree_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/live/Demo_Lesson7TreeDenorm_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson7/live/Demo_Lesson7VCollection_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson9/Demo_Lesson9DocForReport.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson9/Demo_Lesson9DocForReportDet.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/Demo_Lesson8.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/Demo_Lesson8Ref.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/live/Demo_Lesson8_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/live/Demo_Lesson8Ref_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/live/Demo_Lesson8Thymeleaf_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson8/thymeleaf/Demo_Lesson8Thymeleaf.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/Demo_Lesson10Doc.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/Demo_Lesson10Reference.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/Demo_Lesson10VCollection.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/live/Demo_Lesson10Doc_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/live/Demo_Lesson10Reference_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson10/live/Demo_Lesson10VCollection_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson2/Demo_Lesson2DemoClass.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson5/Demo_Lesson5Doc.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson5/Demo_Lesson5DocDet.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson5/live/Demo_Lesson5Doc_live.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/demo/lesson5/live/Demo_Lesson5DocDet_live.orm.xml</mapping-file>
+    </persistence-unit>
+</persistence>

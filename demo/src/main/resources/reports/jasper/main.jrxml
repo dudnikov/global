@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="main" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50" isBold="false" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18" isBold="false" pdfFontName="Times-Roman"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14" isBold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#EEEFF0"/>
+		</conditionalStyle>
+	</style>
+	<style name="Table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+			<topPen lineWidth="1.0" lineColor="#000000"/>
+			<leftPen lineWidth="1.0" lineColor="#000000"/>
+			<bottomPen lineWidth="1.0" lineColor="#000000"/>
+			<rightPen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#CACED0">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#D8D8D8"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="tableDataset" uuid="f13e6d36-5148-4ecc-bbe3-3035def80980">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+	</subDataset>
+	<parameter name="IDSRCOBJECT" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    t.id  
+    ,t.idClass  
+    ,t.gid  
+    ,t.sNumDoc  
+    ,t.dDoc  
+    ,t.idState  
+    ,t1.sHeadLine_dz as idStateHL  
+    ,t.idStateMC  
+    ,t.idObjectType  
+    ,t2.sHeadLine_dz as idObjectTypeHL  
+    ,t.idLibrarian  
+    ,t3.sHeadLine_dz as idLibrarianHL  
+    ,t.nSum  
+    ,t.idDepOwner  
+    ,t4.sHeadLine_dz as idDepOwnerHL  
+    ,t.gidSrc  
+    ,t.sNumDoc_dz  
+    ,t.sNumDocBMs_dz  
+    ,t.sNumDocidVer_dz  
+    FROM Demo_Lesson9DocForReport t
+      LEFT JOIN  Btk_ClassState t1 on t.idState = t1.id
+      LEFT JOIN  Btk_ObjectType t2 on t.idObjectType = t2.id
+      LEFT JOIN  Bs_Person t3 on t.idLibrarian = t3.id
+      LEFT JOIN  Bs_DepOwner t4 on t.idDepOwner = t4.id
+   where t.id = $P{IDSRCOBJECT}]]>
+	</queryString>
+	<field name="id" class="java.lang.Long"/>
+	<field name="snumdoc" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="snumdoc"/>
+		<property name="com.jaspersoft.studio.field.label" value="snumdoc"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="lbr_inact"/>
+	</field>
+	<field name="ddoc" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="ddoc"/>
+		<property name="com.jaspersoft.studio.field.label" value="ddoc"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="lbr_inact"/>
+	</field>
+	<field name="iddepownerhl" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="iddepownerhl"/>
+		<property name="com.jaspersoft.studio.field.label" value="iddepownerhl"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="bs_depowner"/>
+	</field>
+	<field name="idstatehl" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="idstatehl"/>
+		<property name="com.jaspersoft.studio.field.label" value="idstatehl"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="btk_classstate"/>
+	</field>
+	<field name="nsum" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="nsum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nsum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="lbr_inact"/>
+	</field>
+	<detail>
+		<band height="202">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="80" y="100" width="110" height="20" uuid="54a877e5-f405-4860-ab95-3e21a898fd64">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="34817f17-a423-4c63-a476-f6c49ad24345"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{snumdoc}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="220" y="100" width="130" height="20" uuid="8f5b4f27-a5a8-4cce-ab4b-df2d960d729d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="979adb40-e6b0-4cfc-b862-9a125378e351"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ddoc}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="80" y="120" width="270" height="20" uuid="0ac2271c-e45d-43c3-afe6-8228fe9afe38">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="72f6c226-fdfe-485b-bb5a-79131f6f2903"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{iddepownerhl}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="430" y="100" width="124" height="20" uuid="7ed0cb10-a748-40fc-90df-3348260c5e85">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a214bb61-cc38-440f-9d97-539ca45a1caa"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{idstatehl}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="#,##0.00#;#,##0.00#-" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="430" y="120" width="124" height="20" uuid="cefaaf70-1360-4947-a5d0-8e763db0ce22">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="efd87239-6af7-4865-8f95-eb342c7eb14c"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nsum}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="350" y="100" width="70" height="20" forecolor="#000000" uuid="1bf16ba9-16df-4356-a0d1-feeb6cf6dbe2">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a214bb61-cc38-440f-9d97-539ca45a1caa"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Состояние]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="350" y="120" width="70" height="20" forecolor="#000000" uuid="e0b63aac-1776-454f-8d37-03a4d1fda35f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="efd87239-6af7-4865-8f95-eb342c7eb14c"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Сумма]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="0" y="120" width="70" height="20" forecolor="#000000" uuid="25d1a702-26e9-474d-9db3-8efb5ce3fca2">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="72f6c226-fdfe-485b-bb5a-79131f6f2903"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Владелец:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="0" y="100" width="70" height="20" forecolor="#000000" uuid="44641e27-17ab-4a7e-b798-a7e9e279599c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="979adb40-e6b0-4cfc-b862-9a125378e351"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Документ:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="190" y="100" width="30" height="20" forecolor="#000000" uuid="cfe3db37-c981-47fa-ad48-26917f9aa33c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="979adb40-e6b0-4cfc-b862-9a125378e351"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[от]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="170" width="554" height="30" uuid="befb8989-4621-45cd-b74a-b23a0bfcfd8a">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<subreportParameter name="ID_MASTER">
+					<subreportParameterExpression><![CDATA[$F{id}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["det.jrxml"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement style="Column header" positionType="Float" x="0" y="140" width="554" height="30" forecolor="#000000" uuid="447fe740-6965-40d9-8b39-d645a6f14759">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="72f6c226-fdfe-485b-bb5a-79131f6f2903"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Позиции документа]]></text>
+			</staticText>
+			<line>
+				<reportElement x="5" y="84" width="556" height="1" uuid="806ce5df-1219-4876-ae0c-ca7405b1f246">
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="420" y="14" width="50" height="20" uuid="0f86baff-6386-4f3f-b3fe-2388707babe8"/>
+				<box rightPadding="4"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Дата]]></text>
+			</staticText>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="470" y="14" width="84" height="20" uuid="bb10dbe1-0a4f-4722-9953-c163b63cf979"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<image hAlign="Center">
+				<reportElement x="5" y="4" width="65" height="60" uuid="94883631-a913-43e2-b182-ab8d77d0181e"/>
+				<imageExpression><![CDATA["invoice_logo.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="420" y="34" width="50" height="20" uuid="0b3f9342-da78-4cfa-9fc5-2301c4749678"/>
+				<box rightPadding="4"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Акт #]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="4" width="210" height="25" uuid="e622555d-198b-4ccd-a4a1-c59c53304058">
+					<property name="local_mesure_unitheight" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="19" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ваша компания]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="59" width="205" height="15" uuid="b8cc42fd-b569-497d-834d-7e854040ad18"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Телефон]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="29" width="205" height="15" uuid="c226e44d-3bb5-4145-b0b3-903bf1d79fde"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Адрес]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="44" width="205" height="15" uuid="b96f7183-44f8-43ad-ba60-43d8fbf50b6e"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[Город]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" positionType="Float" x="470" y="34" width="74" height="20" uuid="743b217f-62bd-462a-8692-4971420f0105">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="34817f17-a423-4c63-a476-f6c49ad24345"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<lastPageFooter>
+		<band height="177">
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="147" width="556" height="30" backcolor="#E6E8E9" uuid="36aa233d-4305-48e6-974a-1bbf89bb3c8f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Serif" size="9" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[THANKYOU FOR YOUR BUSINESS]]></text>
+			</staticText>
+		</band>
+	</lastPageFooter>
+</jasperReport>

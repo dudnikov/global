@@ -1,0 +1,52 @@
+package ru.bitec.app.demo.lesson2
+
+import ru.bitec.app.gtk.gl._
+import ru.bitec.gtk.core.AvmFile
+import ru.bitec.app.gtk.gl.Recs
+import ru.bitec.app.gtk.gl.avi.{Oper, Setter}
+
+object Demo_Lesson2DemoClassAvi extends Demo_Lesson2DemoClassAvi
+
+@AvmFile(name = "Demo_Lesson2DemoClass.avm.xml")
+class Demo_Lesson2DemoClassAvi extends Demo_Lesson2DemoClassDvi {
+
+  override def list(): List = {
+    new List {
+      override def meta = this
+    }
+  }
+
+  override def card(): Card = {
+    new Card {
+      override def meta = this
+    }
+  }
+
+  override def lookup(): Lookup = {
+    new Lookup {
+      override def meta = this
+    }
+  }
+
+  def card_ObjectAttr(): Card_ObjectAttr = {
+    new Card_ObjectAttr {
+      override def meta = this
+    }
+  }
+
+  trait Default extends super.Default
+
+  trait List extends Default with super.List
+
+  trait Card extends Default with super.Card {
+
+    override def onRefreshExt: JClob = {
+      super.onRefreshExt
+    }
+  }
+
+  trait Lookup extends Default with super.Lookup
+
+  trait Card_ObjectAttr extends super.Default with super.Card_ObjectAttr
+
+}

@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson7Reference" th:extends="Demo_Lesson7Reference.dvm.xml">
+
+    <representation name="Default" doubleClickOperation.createFormMode="CardEdit"
+                    doubleClickOperation.lookupMode="CloseFormOK"
+                    caption="Справочник урока 7">
+        <filter name="Demo_Lesson7ReferenceFilter">
+            <macros name="DefFltReferenceMacro">
+                <condition id="sCode" logicalOperator="and" isExpression="true"
+                           expression="upper(t.sCode) like upper('%'||:flt_sCode||'%')">
+                    <filterAttr name="flt_sCode" attribute-type="Varchar" order="10" caption="Код"
+                                isLastInLine="false"/>
+                </condition>
+                <condition id="idTree" logicalOperator="and" isExpression="false" attr="t.idTree" operator="equals">
+                    <filterAttr name="flt_idTree" attribute-type="Long" order="20" caption="Ссылка" isLastInLine="false"
+                                isVisible="false"/>
+                </condition>
+                <condition id="idTreeHL" isExpression="false" logicalOperator="and">
+                    <filterAttr name="flt_idTreeHL" attribute-type="Varchar" order="20.1" caption="Ссылка"
+                                isLastInLine="false">
+                        <editor>
+                            <buttonsEdit canEditText="false">
+                                <buttons lookup="true" openCard="false" reset="true"/>
+                            </buttonsEdit>
+                        </editor>
+                    </filterAttr>
+                </condition>
+            </macros>
+        </filter>
+        <layout>
+            <simpleComposer>
+                <frame filter.isVisible="true" toolBar.isVisible="true">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <attr name="id" caption="Идентификатор" isVisible="false" editorType="edit" order="-1"/>
+            <attr name="idClass" caption="idClass" isVisible="false" editorType="edit" order="-2"/>
+            <attr name="gid" isVisible="false" editorType="edit"/>
+            <attr name="sCode" caption="Код" editorType="edit" order="10" isRequired="true"/>
+            <attr name="sCaption" caption="Наименование" editorType="edit" order="20" isRequired="true"/>
+            <attr name="sDescription" caption="Описание" editorType="memo" order="30"/>
+            <attr name="idTree" caption="Ссылка на дерево" isVisible="false" editorType="edit" order="40"/>
+            <attr name="idTreeHL" caption="Ссылка на дерево" order="40.2">
+                <editor>
+                    <buttonsEdit canEditText="true" changeableAttr="idTree">
+                        <buttons lookup="true" openCard="true" reset="true"/>
+                    </buttonsEdit>
+                </editor>
+                <ref class="Demo_Lesson7Tree"/>
+            </attr>
+            <attr name="bNotActive" caption="Не используется" editorType="check"/>
+            <attr name="dExpiryDate" caption="Дата окончания использования" editorType="datePick"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+
+    </representation>
+
+    <representation name="List" editMode="notEdit">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollectionAvi" representation="List_gidSrc"
+                             caption="v-collection" id="10" isVisible="true"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+
+        <operations>
+            <oper name="cloneRoot2" caption="Корень клонируемой операции 2" imageIndex="100" order="50">
+                <children>
+                    <oper name="clone2" cloneQuery="select
+                       t.sCaption as sCaption
+                       ,row_number()over(order by t.sCode) as nImageIndex
+                       ,'clone' || t.sCode as sName
+                       ,t.id as idTree
+                      from Demo_Lesson7Tree t
+                      where t.idParent is not null
+                      order by t.sCode"
+                    />
+
+                </children>
+            </oper>
+        </operations>
+    </representation>
+
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+                <tabItems>
+                    <tabItem selection="gtk-Demo_Lesson7VCollectionAvi" representation="List_gidSrc"
+                             caption="v-collection" id="10" isVisible="true"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+</view>

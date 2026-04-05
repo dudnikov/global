@@ -1,0 +1,25 @@
+{
+  "entities" : {
+    "Rpltst_Test2" : {
+      "checkSum" : "59AE153DDA68F2141F6051AEF5CAFEC1"
+    },
+    "RplTst_TestCreate" : {
+      "checkSum" : "11274AB274B6CC75C3E0C45C630996EB"
+    },
+    "RplTst_EnterpriseDataIntegrator" : {
+      "checkSum" : "75BC928ABF04B65B6C1EDE557AC0AA83"
+    },
+    "RplTst_AllDbTypes" : {
+      "checkSum" : "E51A368DDEA1995B15C0D0A3F6BE36BE"
+    },
+    "RplTst_ClassTree" : {
+      "checkSum" : "9E6CE812BF40DE89B005390000AAC151"
+    },
+    "Rpltst_Test1" : {
+      "checkSum" : "780D2EFBC6CCA9EFB422AB703DA34CED"
+    },
+    "RplTst_Aun" : {
+      "checkSum" : "F96ABE8C21BA799E2E3D197AFB13BE9A"
+    }
+  }
+}

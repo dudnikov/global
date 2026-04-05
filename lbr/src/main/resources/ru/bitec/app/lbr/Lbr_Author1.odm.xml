@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Lbr_Author1" caption="Автор"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" caption="gid" type="basic" order="9" isVisible="true"
+              isReadOnly="true"/>
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="10" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sLastName" attribute-type="Varchar" caption="Фамилия" order="20" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sFirstName" attribute-type="Varchar" caption="Имя" order="30" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sMiddleName" attribute-type="Varchar" caption="Отчество" order="40" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sFIO" attribute-type="Varchar" caption="ФИО" order="50" isHeadLine="true" type="basic"
+              isRequired="false" isVisible="true"/>
+    </attributes>
+</class>

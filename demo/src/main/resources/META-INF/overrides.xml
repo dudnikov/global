@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<overrides>
+     <!--   bs-->
+     <!--<replace-with class="ru.bitec.app.demo.lesson8.Btk_ObjectTypeOverrideAvi">
+        <when-type-is class="ru.bitec.app.btk.Btk_ObjectTypeAvi"/>
+     </replace-with>-->
+</overrides>

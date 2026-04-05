@@ -1,0 +1,10 @@
+.idea
+.settings
+.classpath
+.project
+.cache-main
+.cache-tests
+.bsp
+target
+build
+bts

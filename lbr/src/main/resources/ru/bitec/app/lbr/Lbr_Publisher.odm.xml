@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Lbr_Publisher" caption="Издатель"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" caption="gid" type="basic" order="10" isVisible="true"
+              isReadOnly="true"/>
+        <attr name="sSystemName" attribute-type="Varchar" caption="Системное имя" order="20" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="30" isHeadLine="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sDescription" attribute-type="Varchar" caption="Описание" order="40" type="basic" editorType="memo"
+              isVisible="true"/>
+<!--        <attr name="bIsForeign" attribute-type="Number" caption="Зарубежное издательство" order="50"
+                  editorType="check" isVisible="true" isObjectAttr="true"/>-->
+        </attributes>
+
+<!--    <collections>-->
+<!--        &lt;!&ndash;        для группировки объекта&ndash;&gt;-->
+<!--        <var-collection name="Btk_ObjectGroup" ref.attr="gidSrcObject"/>-->
+<!--    </collections>-->
+    <!--
+        <dbData>
+            <script name="regTab" version="3">
+                <install>Lbr_PublisherApi.regTab();</install>
+            </script>
+        </dbData>
+    -->
+    </class>

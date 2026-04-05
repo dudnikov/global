@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson5Doc_live" th:extends="Demo_Lesson5Doc_live.dvm.xml">
+
+    <representation name="List" editMode="notEdit">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid/>
+                </frame>
+                <tabItems isVisible="false">
+                    <tabItem selection="gtk-Demo_Lesson5DocDet_liveAvi" representation="List_idDoc" caption="Позиции" id="1"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+    </representation>
+
+    <representation name="Card">
+        <layout>
+            <tabComposer>
+                <frame>
+                    <card/>
+                </frame>
+                <tabItems isVisible="true">
+                    <tabItem selection="gtk-Demo_Lesson5DocDet_liveAvi" representation="List_idDoc" caption="Позиции" id="1"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+        <attributes>
+            <attr name="sNumDoc" isLastInLine="false"/>
+            <attr name="idPersonHL" isLastInLine="false"/>
+            <attr name="nMass" isReadOnly="true"/>
+            <attr name="bTrans" isReadOnly="true"/>
+        </attributes>
+    </representation>
+</view>

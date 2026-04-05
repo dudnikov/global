@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson5Doc_live" caption="Документ для 5 урока"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="document">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sNumDoc" attribute-type="Varchar" caption="№" type="autoNum" order="10" isVisible="true"
+              isCopyInCopyObject="false" isHeadLine="true">
+            <autonum>
+                <mask>lpad(counter, 4, \"0\")</mask>
+                <dimension name="Dim1"/>
+            </autonum>
+        </attr>
+        <attr name="dDoc" attribute-type="Date" caption="Дата" order="20" type="basic" isVisible="true"
+              isHeadLine="true" editorType="datePick" defaultValue="sysdate" isCopyInCopyObject="false"/>
+        <attr name="idPerson" attribute-type="Long" type="refObject" caption="Физ. лицо" ref.class="Bs_Person" order="30" isVisible="true"/>
+        <attr name="nMass" attribute-type="Number" caption="Общая масса" order="40" type="basic" isVisible="true"/>
+        <attr name="bTrans" attribute-type="Number" caption="Проведен" editorType="check" order="50" defaultValue="0" type="basic" isObjectAttr="true" isVisible="false"/>
+
+    </attributes>
+    <collections>
+        <collection cascadeOnDelete="true" name="Demo_Lesson5DocDet_live" ref.attr="idDoc"/>
+    </collections>
+
+</class>

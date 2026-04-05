@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson3Tree" caption="Дерево для урока 3"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="reference" viewOptions.classType="tree" viewOptions.classParentAttribute="idParent">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sCode" attribute-type="Varchar" caption="Код" order="10" isMnemoCode="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sCaption" attribute-type="Varchar" caption="Наименование" order="20" isHeadLine="true" type="basic"
+              isRequired="true" isVisible="true"/>
+        <attr name="sDescription" attribute-type="Varchar" caption="Описание" order="30" type="basic" editorType="memo"
+              isVisible="true"/>
+        <attr name="idParent" attribute-type="Long" caption="Предок" order="40" type="refObject"
+              ref.class="Demo_Lesson3Tree" isVisible="false"/>
+    </attributes>
+</class>

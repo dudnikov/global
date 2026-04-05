@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<overrides>
+     <!--   bs-->
+<!-- <replace-with class="ru.bitec.app.demo.bs.Bs_OrderOverrideAvi">
+        <when-type-is class="ru.bitec.app.bs.Bs_OrderAvi"/>
+     </replace-with> -->
+</overrides>

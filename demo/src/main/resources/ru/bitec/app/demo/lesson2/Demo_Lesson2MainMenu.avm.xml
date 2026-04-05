@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0.xsd"
+      name="Demo_Lesson2MainMenu">
+
+    <acObject caption="Тестовое приложение"/>
+
+    <representation name="Default" caption="Тестовое приложение"    editMode="edit" >
+
+        <layout>
+            <simpleComposer>
+                <frame caption="Тестовое приложение">
+                    <grid/>
+                </frame>
+            </simpleComposer>
+        </layout>
+
+        <attributes>
+            <attr name="ID" caption="Идентификатор" isVisible="false"/>
+            <attr name="IDACCESSGROUP#" caption="Группа доступа"    isVisible="false"/>
+            <attr name="dGlobalCurrentDate" caption="Дата" editorType="datePick"    order="40"/>
+            <attr name="idGlobalDepOwner" caption="Организация" isVisible="false"    order="40"/>
+            <attr name="idGlobalDepOwnerHL" caption="Организация" order="40.2">
+                <editor>
+                    <lookup lookupQuery="gtk-ru.bitec.app.bs.Bs_DepOwnerAvi#Lookup"
+                            changeableAttr="idGlobalDepOwner"    isLookupLazyLoad="true"
+                            lookupKeyAttr="id" lookupListAttr="sHeadLine"    isResetButtonVisible="true"/>
+                </editor>
+                <ref class="Bs_DepOwner"/>
+            </attr>
+            <attr name="dGlobalBeginDate" caption="Период с"    editorType="datePick" order="50" isLastInLine="true"/>
+            <attr name="dGlobalEndDate" caption="по" editorType="datePick"    order="60" isLastInLine="true"/>
+            <attr name="nChoosePeriodBtn" caption="Выбрать период"    editorType="button" order="65"/>
+        </attributes>
+
+        <operations>
+
+        </operations>
+    </representation>
+
+</view>

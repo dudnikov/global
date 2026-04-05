@@ -1,0 +1,222 @@
+package ru.bitec.app.lbr
+
+import ru.bitec.app.btk.gl._
+import ru.bitec.app.gtk.gl.selection.SetterEvent
+import ru.bitec.app.gtk.gl.selection.Attr
+import ru.bitec.app.gtk.gl.avi.{Oper, Setter}
+import ru.bitec.app.gtk.eclipse.navigation.Rop
+import ru.bitec.app.gtk.eclipse.rdb.DEntityAro
+import ru.bitec.app.gtk.lang._
+import ru.bitec.app.gtk.gl.{CardRep, Recs}
+import ru.bitec.app.gtk.gl.fieldtype.FieldType
+import ru.bitec.app.gtk.eclipse.Session
+import ru.bitec.app.gtk.Lang._
+import ru.bitec.app.gtk.meta.entity.pojo.OpenCardTypes
+import ru.bitec.app.gtk.gl.selection.editingtype.EditingType
+import ru.bitec.app.btk.Btk_ObjectAttrLib
+import ru.bitec.app.gtk.eclipse.navigation.SRop
+import ru.bitec.app.btk.Btk_AttributeApi
+import ru.bitec.app.btk.Btk_ObjectPkg
+import ru.bitec.app.btk.Btk_CommonOperLib
+
+
+trait Lbr_PublisherDvi extends ReferenceAvi with Btk_ObjectAttrLib {
+  
+  override def thisApi()(implicit session: Session): Lbr_PublisherApi = Lbr_PublisherApi()(session)
+  
+  trait Default extends super.Default {
+  
+    override def thisRop() = thisApi().load(getSelfVar("id").asJLong)
+    
+    override protected def selectStatement: String = {
+      s"""SELECT
+    t.id  
+    ,t.idClass  
+    ,t.gid  
+    ,t.sSystemName  
+    ,t.sCaption  
+    ,t.sDescription  
+    ,t.bNotActive  
+    ,t.dExpiryDate  
+    FROM Lbr_Publisher t
+    """
+    }
+    
+        @Oper
+        override protected def onRefresh: Recs = {
+          prepareSelectStatement("&DefFltReferenceMacro")
+        }
+    
+    override protected def onRefreshItem: Recs = {
+      Lbr_PublisherApi().load(getVar(getPKFieldName).asNLong)
+    }
+           
+    override protected def onRefreshExt: String = {
+      s"""with t as ( select 
+       :id as id
+      ,:idClass as idClass
+    )
+    SELECT
+       t.id
+    FROM t
+    """
+    }
+    
+    override protected def afterEdit(): Unit = {
+      thisApi().afterEdit(thisRop())
+      super.afterEdit()
+    }
+             
+    @Oper
+    override def copyObject(): Unit = {
+      if (!selection.isEditable) {
+        Btk_CommonOperLib().cardEdit(
+          thisRop().gid,
+          defRep = baseAvi.defCard,
+          cardType = getOpenCardType,
+          params = Map(CardRep.IdItemSharp -> getVar(A.id).get, CardRep.EditingType -> EditingType.copy )
+        )
+      } else {
+        val vFrom = getVar(getPKFieldName).asNLong
+        selection.insert()
+        thisApi().copyObject(vFrom, thisRop().get(_.id), None.nl)
+        selection.refreshItem()
+      }
+    }
+    
+            
+    @Setter
+    def setidClass(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setidClass(thisRop(), event.attr.asJLong)
+      })
+    }
+                  
+    @Setter
+    def setgid(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setgid(thisRop(), event.attr.asNGid)
+      })
+    }
+                  
+    @Setter
+    def setsSystemName(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setsSystemName(thisRop(), event.attr.asString)
+      })
+    }
+                  
+    @Setter
+    def setsCaption(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setsCaption(thisRop(), event.attr.asString)
+      })
+    }
+                  
+    @Setter
+    def setsDescription(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setsDescription(thisRop(), event.attr.asString)
+      })
+    }
+                  
+    @Setter
+    def setbNotActive(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setbNotActive(thisRop(), event.attr.asJBigDecimal)
+      })
+    }
+                  
+    @Setter
+    def setdExpiryDate(event: SetterEvent):Unit = {
+      processBasicEvent(event, {
+        thisApi().setdExpiryDate(thisRop(), event.attr.asJDate)
+      })
+    }
+                  
+    object A extends super.A {
+      def id: Attr = attrs("id")
+      def idClass: Attr = attrs("idClass")
+      def gid: Attr = attrs("gid")
+      def sSystemName: Attr = attrs("sSystemName")
+      def sCaption: Attr = attrs("sCaption")
+      def sDescription: Attr = attrs("sDescription")
+      def bNotActive: Attr = attrs("bNotActive")
+      def dExpiryDate: Attr = attrs("dExpiryDate")
+    }
+    
+  }
+  
+  trait List extends Default with super.List {
+    @Oper(active = true)
+    override def copyObject(): Unit = { super.copyObject() }
+            
+  }
+  
+  trait Card extends Default with super.Card {
+    
+    override protected def onRefresh: Recs = {
+      Lbr_PublisherApi().refresh(getVar(CardRep.IdItemSharp).asNLong)
+    }
+           
+    @Oper(active = true)
+    override def copyObjectCard(): Unit = {
+      val vFrom = getVar(CardRep.IdItemSharp).asNLong
+      opers().exec("onInsertItem")
+      thisApi().copyObject(vFrom, thisRop().get(_.id), None.nl)
+      selection.refreshItem()
+    }
+  }
+  
+  trait Lookup extends Default with super.Lookup {
+    
+    import ru.bitec.app.gtk.gl.{FlushBefore, FlushBeforeMode}
+    
+    @FlushBefore(mode = FlushBeforeMode.Disabled)
+    override protected def onRefresh: Recs = {
+      s"""SELECT
+        t.id
+        ,t.sHeadLine_dz as sHeadLine
+        ,t.sMnemoCode_dz as sMnemoCode
+        ,coalesce(t.sMnemoCode_dz, '') || ' ' || coalesce(t.sHeadLine_dz, '') as sMnemoCodeHeadLine
+      from Lbr_Publisher t
+      where coalesce(t.bNotActive, 0) = 0
+     order by upper(t.sHeadLine_dz)
+     """
+    }
+            
+  }
+  
+  trait Card_ObjectAttr extends Default with super.Card_ObjectAttr {
+    
+    override def thisRop(): SRop[JLong, Lbr_PublisherAro] = {
+      thisApi().load(getCurId)
+    }
+           
+    override protected def onRefresh: Recs = {
+      val res = Recs(thisApi().get(getCurId).toSeq)
+      val dynMetaBuilder = getObjAttrDynMetaBuilder
+      onRefreshExtendMeta(dynMetaBuilder)
+      val headlineTypeMap = getObjectAttrSetting.map(kv => kv._1 -> kv._2.idHeadlineType)
+      res.extend(dynMetaBuilder.build()).foreach((rop, builder) => {
+        val dynamicInfo = getDynamicObjAttr(rop, builder)
+        onRefreshExtendValues(dynamicInfo)
+        (rop, dynamicInfo.build)
+      })
+    }
+    override def onRefreshExt: String = ""
+  }
+}
+
+
+
+/*<attributes>
+  <attr name="id" caption="Идентификатор" isVisible="false"/>
+  <attr name="idClass" caption="idClass" isVisible="false"/>
+  <attr name="gid" caption="gid" isVisible="true"/>
+  <attr name="sSystemName" caption="Системное имя" isVisible="true"/>
+  <attr name="sCaption" caption="Наименование" isVisible="true"/>
+  <attr name="sDescription" caption="Описание" isVisible="true"/>
+  <attr name="bNotActive" caption="Не используется" isVisible="true"/>
+  <attr name="dExpiryDate" caption="Дата окончания использования" isVisible="true"/>
+</attributes>*/

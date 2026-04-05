@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--suppress JpaConfigDomFacetInspection --><persistence xmlns="http://java.sun.com/xml/ns/persistence" version="2.0">
+    <persistence-unit name="all">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <!--<mapping-file>ru/bitec/app/lbr/Lbr_Name.orm.xml</mapping-file>-->
+        <mapping-file>ru/bitec/app/lbr/Lbr_Publisher.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/lbr/Lbr_Author.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/lbr/Lbr_Book.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/lbr/Lbr_Catalog.orm.xml</mapping-file>
+        <mapping-file>ru/bitec/app/lbr/Lbr_Author1.orm.xml</mapping-file>
+    </persistence-unit>
+</persistence>

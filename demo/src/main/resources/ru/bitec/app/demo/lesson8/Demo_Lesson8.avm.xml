@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson8" th:extends="Demo_Lesson8.dvm.xml">
+
+    <representation name="List" >
+        <layout>
+            <tabComposer>
+                <frame>
+                    <grid/>
+                </frame>
+                <tabItems>
+                    <tabItem id="10" selection="gtk-Btk_LogAvi" representation="List_gidSrcObject" caption="Хранимый лог"/>
+                    <tabItem id="999" selection="gtk-Btk_AttachItemAvi" representation="List_SimpleAttach" caption="Прикрепленные файлы"/>
+                </tabItems>
+            </tabComposer>
+        </layout>
+        <attributes>
+            <attr name="sCaption">
+                <uniFilter isActive="false"/>
+            </attr>
+        </attributes>
+    </representation>
+</view>

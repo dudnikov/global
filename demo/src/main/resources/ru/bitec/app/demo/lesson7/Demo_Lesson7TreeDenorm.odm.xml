@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson7TreeDenorm"
+       caption="Денормализация дерева для урока 7"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="journal">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="idParent" attribute-type="Long" caption="Предок" order="10" type="refObject" isVisible="true" ref.class="Demo_Lesson7Tree"/>
+        <attr name="idChild" attribute-type="Long" caption="Потомок" order="20" type="refObject" isVisible="true" ref.class="Demo_Lesson7Tree"/>
+        <attr name="nParentLevel" attribute-type="Number" caption="Уровень предка" order="30" type="basic"/>
+    </attributes>
+</class>

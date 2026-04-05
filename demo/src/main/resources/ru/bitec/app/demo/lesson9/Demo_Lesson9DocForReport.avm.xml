@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson9DocForReport" th:extends="Demo_Lesson9DocForReport.dvm.xml">
+    <representation name="Card" editMode="edit" stdFilter.isAvailable="false">
+        <layout>
+            <tabComposer>
+                <frame filter.isVisible="false">
+                    <card/>
+                </frame>
+                <tabItems isVisible="true" selection="gtk-ru.bitec.app.btk.Btk_ObjectTypeTabAvi"
+                          representation="List_Tab"
+                          selection.selectionAttr="SSELECTIONNAME"
+                          selection.representationAttr="SREPRESENTATIONNAME"
+                          selection.captionAttr="SCAPTION"
+                          selection.imageIndexAttr="NIMAGE"
+                          selection.paramsAttr="JSONPARAMS"
+                />
+            </tabComposer>
+        </layout>
+        <attributes>
+            <attr name="idObjectTypeHL" caption="Тип" order="50.2" editorType="lookup" isLastInLine="false" isVisible="true">
+                <editor>
+                    <lookup lookupQuery="gtk-ru.bitec.app.btk.Btk_ObjectTypeAvi#mainLookup" isLookupLazyLoad="true"
+                            changeableAttr="idObjectType" lookupKeyAttr="id" lookupListAttr="sHeadLine"
+                            isResetButtonVisible="true"/>
+                </editor>
+            </attr>
+        </attributes>
+    </representation>
+
+</view>

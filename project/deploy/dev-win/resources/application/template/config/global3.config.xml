@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration xmlns="http://www.global-system.ru/xsd/global3.config.1.0"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://www.global-system.ru/xsd/global3.config.1.0" edition="Student">
+    <databases>
+        <!--В данном разделе можно указать базы данных к которым сервер Global3 может
+        иметь доступ, а также логин и пароль под которым будет открываться пул соединений с БД.
+        Если ни одной БД не указано, то серверу будут доступны все БД, указанные в TNSNames.ora.
+        -->
+        <database alias="Training" driver="org.postgresql.Driver" schema="PUBLIC"
+					  url="jdbc:postgresql://localhost:5432/trainingDb" connectionType="proxyShared" authenticationType="btk">
+				<users>
+					<user name="globaluser" password="globaluser"/>
+				</users>
+			<metaManager
+				mode="Xml"
+				defaultNamespace="ru.bitec.app.btk"
+				sbtName="trainingFull_sbt"
+			/>
+			<eclipseLink
+				persistenceUnitName="pgdev"
+			/>
+		</database>	
+    </databases>
+
+    <sbts>
+
+        <sbt name="trainingFull_sbt"
+             source="{{parameters.PR_SOURCE}}"
+             sourceMode="Dev"
+             binaryFolder="{{parameters.G3_APPLICATION}}\appbin"
+             lazyLoad="false">
+        </sbt>
+
+    </sbts>
+
+    <ssh defaultDb="postgresql" port="2299">
+        <users>
+            <user name="admin" password="admin"/>
+        </users>
+    </ssh>
+
+    <security>
+        <!--В секции могут быть указаны значения парметров подключения по умолчанию-->
+        <!--user - имя пользователя-->
+        <!--password - пароль-->
+        <!--dataBase - база данных-->
+        <!--application - приложение-->
+        <loginDefaults user="admin" password="admin" dataBase="DEVBTK"/>
+        <!--Управляет сохранением параметров последнего входа в куках браузера-->
+        <loginSavable user="true" password="true"/>
+        <!--Ограничения на стойкость паролей.-->
+        <!--<passwordStrength-->
+        <!--minLength="6"-->
+        <!--maxLength="20"-->
+        <!--digitCount="1"-->
+        <!--specialCharCount="0"-->
+        <!--lowercaseCharCount="0"-->
+        <!--uppercaseCharCount="0"-->
+        <!--rejectUserName="false"-->
+        <!--rejectWhitespace="false"-->
+        <!--/>-->
+    </security>
+
+    <quotas>
+        <server maxOldGenMemory="0" maxEdenSpaceMemory="80%" raiseError="true"/>
+        <session maxUiCellCount="5M" maxFormCount="10" raiseError="true"/>
+        <transaction maxTxCellCount="5M" raiseError="true"/>
+    </quotas>
+
+    <!--minPoolSize - Минимальное чило соединений-->
+    <!--initialPoolSize - Начальное число соединений-->
+    <!--inactiveConnectionTimeout - Время в течении которого сессиия остаётся в пуле после освобождения, в секундах.-->
+    <connectionPool minPoolSize="2" initialPoolSize="2" inactiveConnectionTimeout="60"/>
+
+    <!--clientTimeout - Интервал  в секундах. Максимальное время бездействия сокета.-->
+    <!--clientTimeoutEnabled - Если false сервер будет периодически пинговать клиента, что бы сокет не закрывался-->
+    <!--sessionTimeout - Интервал  в секундах. Время жизни сессии после разрыва соединения с браузером.-->
+    <!--maxSessionCount - Максимальное число запущенных сессий-->
+    <!--maxSessionsPerUser - Максимальное число запущенных сессий для пользователя-->
+    <!--                     (лишние будут закрываться при закрытии окна браузера)-->
+    <!--cookieExpiresTime - Время жизни Cookies в секундах-->
+    <sessionPool clientTimeout="600"
+                 clientPingEnabled="false"
+                 sessionTimeout="900"
+                 maxSessionCount="200"
+                 passiveSessionsMax="2"
+                 cookieExpiresTime="86400"
+    />
+
+    <!--host - Адрес web-сервера:порт, на котором запущен сервис построения отчётов FastReport.Mono.
+               Этот же адрес должен быть указан на прокси-узле -->
+    <!--proxyaddress - Корнерой адрес куда клинетское приложение будет полысать запрос на получение отчёта.-->
+    <!--               Абсолютный, если необходимо направить запросы напрямую к серверу отчётов или на внешний сервис.-->
+    <!--               Относительный, если на текущем web-сервере настроен proxy к серверу отчётов.-->
+    <fastReportMonoServer host="http://global3:90" proxyaddress="fastreportmono"/>
+    <!--host - Адрес web-сервера:порт, на котором запущен сервис построения отчётов FastReport.VCL.
+               Этот же адрес должен быть указан на прокси-узле -->
+    <!--proxyaddress - Корнерой адрес куда клинетское приложение будет полысать запрос на получение отчёта.-->
+    <!--               Абсолютный, если необходимо направить запросы напрямую к серверу отчётов или на внешний сервис.-->
+    <!--               Относительный, если на текущем web-сервере настроен proxy к серверу отчётов.-->
+    <fastReportServer host="http://global3:8010" proxyaddress="fastreport"/>
+    <!--<fastReportServer host="http://localhost:8080/fastreport" handler="CreateReport.ashx" proxyaddress="fastreport"/>-->
+
+    <!--enableNetworkPrinting - Активирует возможность печати отчётных форм на принтерах в подсети сервера приложений.-->
+    <!--                        Если "false" построенный отчёт, будет доступен для скачивания.-->
+    <printing enableNetworkPrinting="false"/>
+
+    <!--selectionMetaExpireTimeInSeconds - Время, в течение которого в кэше метаданные выборки считаются валидными-->
+    <cache selectionMetaExpireTimeInSeconds="300"/>
+
+    <!--operationLevel - Минимальный уровень логов операций отправляемых на клиент-->
+    <!--sqlLevel - Минимальный уровень логов SQL отправляемых на клиент-->
+    <!--scriptLevel - Минимальный уровень логов скриптовых методов отправляемых на клиент-->
+    <clientLog operationLevel="INFO" sqlLevel="OFF" scriptLevel="OFF"/>
+
+    <!--enabled - флаг доступности службы оповещения-->
+    <instantMessenger enabled="true"/>
+
+    <development>
+        <!--enabled - режим отладки. Делает видимым панель отладки в главном меню приложения-->
+        <debugMode enabled="true"/>
+        <!--enabled - Доступность флага "Конфигуратор" в диалоге подключения-->
+        <configurator enabled="true"/>
+    </development>
+
+    <!--jmxServiceUrl - Пользователь/пароль, под которым создаются временные таблицы для olap-кубов-->
+    <!--user - пользователь доступа к олап серверу-->
+    <!--password - пароль доступа к олап серверу-->
+    <olap jmxServiceUrl="service:jmx:rmi:///jndi/rmi://:1999/jmxrmi" user="olap" password="olap"/>
+
+    <!-- Можно вручную указать директорию для временных файлов, используемую Global3 для своих нужд.
+    По умолчанию берется директория для временных файлов вашего пользователя.
+    На win7/8 это обычно "C:\Users\<yourUserName>\AppData\Local\Temp\.global3"
+    Меняйте значение по умолчанию ТОЛЬКО В ТОМ СЛУЧАЕ, если по каким-то причинам вы не имеете доступа к директории по умолчанию.
+    Для этого раскомментируйте следующую строку и установите путь к необходимой директории. -->
+    <!--<temporaryDir>C:\temp</temporaryDir>-->
+
+    <languages>
+        <language name="ru-RU"/>
+        <language name="en-US"/>
+    </languages>
+</configuration>

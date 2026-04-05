@@ -1,0 +1,43 @@
+scalaFeatureRelease: 2.13
+javaFeatureRelease: 1.8
+
+#Расположение сервера приложения в maven репозитории
+baseBuildKit:
+  name: ru.bitec.teach
+  version: 0.0.14
+
+applicationServer:
+  source: "base://"
+
+sbtPlugin:
+  source: "base://"
+
+modules:
+  - gtkjpa:
+      source: "base://"
+  - gtk:
+      source: "base://"
+  - btk: 
+      source: "base://"
+  - bs:
+      source: "base://"
+  - bts:
+      source: "base://"
+  - bwf:
+      source: "base://"
+  - cur:
+      source: "base://"
+  - msr:
+      source: "base://"
+  - rgn:
+      source: "base://"
+  - rpt:
+      source: "base://"
+  - tax:
+      source: "base://"
+  - bpm:
+      source: "base://"
+  - clr:
+      source: "base://"
+  - lbr:
+  - demo:

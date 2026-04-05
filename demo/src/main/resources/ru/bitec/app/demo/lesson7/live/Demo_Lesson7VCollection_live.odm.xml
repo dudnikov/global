@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson7VCollection_live"
+       caption="Коллекция переменной ссылочности для урока 7"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="vCollection">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gidSrc" attribute-type="Varchar" caption="Мастер" order="10" type="refAnyObject"
+              genListCollectionRep="true" isVisible="false"/>
+        <attr name="idReference" attribute-type="Long" caption="Справочник" order="20" type="refObject"
+              ref.class="Demo_Lesson7Reference_live" isReadOnly="true"/>
+        <attr name="sComment" attribute-type="Varchar" caption="Комментарий" order="30"/>
+    </attributes>
+</class>

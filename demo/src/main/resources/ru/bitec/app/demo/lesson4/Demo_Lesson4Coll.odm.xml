@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson4Coll" caption="Коллекция для 4 урока"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="collection">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="idDoc" attribute-type="Long" type="refObject" ref.class="Demo_Lesson4Doc" caption="Документ для 4 урока" order="10" genListCollectionRep="true"/>
+        <attr name="nRow" attribute-type="Number" type="basic" caption="№ п/п" order="10"/>
+        <attr name="nQty" attribute-type="Number" caption="Кол-во" order="20" type="basic"/>
+        <attr name="nWeight" attribute-type="Number" caption="Вес" order="30" type="basic"/>
+        <attr name="nMass" attribute-type="Number" caption="Общая масса" order="40" type="basic"/>
+    </attributes>
+</class>

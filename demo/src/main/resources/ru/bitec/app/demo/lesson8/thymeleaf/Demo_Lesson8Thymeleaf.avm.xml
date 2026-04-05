@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<view xmlns="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.global-system.ru/xsd/global3-view-1.0"
+      xmlns:th="http://www.global-system.ru/xsd/global3-view-template-1.0"
+      name="Demo_Lesson8Thymeleaf" th:extends="Demo_Lesson8Thymeleaf.dvm.xml">
+    <representation name="Card" th:fragment="Card">
+        <layout>
+            <simpleComposer>
+                <frame>
+                    <card>
+                        <layout>
+                            <hBox>
+                                <attr name="sCode"/>
+                                <attr name="sCaption"/>
+                            </hBox>
+                            <hBox>
+                                <vGroup caption="Допы">
+                                    <attr name="bNotActive"/>
+                                    <attr name="dExpiryDate"/>
+                                </vGroup>
+                            </hBox>
+                        </layout>
+                    </card>
+                </frame>
+            </simpleComposer>
+        </layout>
+    </representation>
+    <representation name="CardInclude" th:include="::Card"/>
+    <representation name="CardIncludeOther" th:include="Demo_Lesson8ThymeleafTemplate.avm.xml::CardTemplate"/>
+    <representation name="CardIncludeBlock">
+        <layout>
+            <simpleComposer>
+                <frame>
+                    <card/>
+                </frame>
+            </simpleComposer>
+        </layout>
+        <attributes>
+            <th:block th:include="Demo_Lesson8ThymeleafTemplate.avm.xml::CardAdditionalAttrsTemplate"/>
+        </attributes>
+    </representation>
+
+</view>

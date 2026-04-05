@@ -1,0 +1,11 @@
+after("script1", `
+  delete from btk_class where 1=2 asd
+`);
+
+after("script2", `
+  delete from btk_class where 1=2
+`);
+
+after("script3", `
+  delete from btk_class where 1=2
+`);

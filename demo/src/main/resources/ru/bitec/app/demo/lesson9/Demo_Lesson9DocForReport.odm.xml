@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<class xmlns="http://www.global-system.ru/xsd/global3-class-1.0" name="Demo_Lesson9DocForReport"
+       caption="Тестовый документ"
+       cardEditor.representation="Card" listEditor.representation="List"
+       viewOptions.openCardType="mdi" supertype="document" objectAttrCardType="simple" attachType="versioned">
+    <attributes>
+        <attr name="id" attribute-type="Long" caption="Идентификатор" order="-1" type="basic" isVisible="false"/>
+        <attr name="idClass" attribute-type="Long" caption="idClass" order="-2" type="basic" isVisible="false"/>
+        <attr name="gid" attribute-type="Varchar" isVisible="false"/>
+        <attr name="sNumDoc" attribute-type="Varchar" caption="№" type="autoNum" order="10" isVisible="true"
+              isHeadLine="true" isCopyInCopyObject="false" isMnemoCode="true">
+            <autonum>
+                <dimension name="idDepOwner" attr="idDepOwner" order="2"/>
+            </autonum>
+            <column indexType="normal"/>
+        </attr>
+        <attr name="dDoc" attribute-type="Date" caption="Дата" order="20" type="basic" isVisible="true"
+              isHeadLine="true" editorType="datePick" defaultValue="sysdate" isCopyInCopyObject="false"/>
+        <attr name="idState" attribute-type="Long" caption="Состояние" order="30" type="refObject" isVisible="true"
+              ref.class="Btk_ClassState" isCopyInCopyObject="false"/>
+        <attr name="idStateMC" attribute-type="Number" caption="Номер состояния" order="40" type="basic"
+              isVisible="false" isCopyInCopyObject="false" isStateMC="true">
+            <mnemoCodeColumn/>
+        </attr>
+        <attr name="idObjectType" attribute-type="Long" caption="Тип" order="50" type="refObject" isVisible="true"
+              ref.class="Btk_ObjectType" isHeadLine="true"/>
+        <attr name="idLibrarian" attribute-type="Long" caption="Библиотекарь" order="60" type="refObject" isVisible="true"
+              ref.class="Bs_Person" />
+
+        <attr name="nSum" attribute-type="Number" caption="Сумма" order="70" type="basic" isVisible="true" editorType="currency"/>
+
+        <attr name="idDepOwner" attribute-type="Long" caption="Организация" order="80" type="refObject" isVisible="true"
+              ref.class="Bs_DepOwner"/>
+    </attributes>
+    <collections>
+        <collection cascadeOnDelete="true" name="Demo_Lesson9DocForReportDet" ref.attr="idDoc"/>
+    </collections>
+    <dbData>
+        <script name="regObjectType" version="1">
+            <install>Demo_Lesson9DocForReportApi.regObjectType();</install>
+        </script>
+        <script name="regState" version="1">
+            <depends>
+                <dep on="Demo_Lesson9DocForReport.regObjectType"/>
+            </depends>
+            <install>Demo_Lesson9DocForReportApi.regState();</install>
+        </script>
+        <script name="regTab" version="2">
+            <depends>
+                <dep on="Demo_Lesson9DocForReport.regObjectType"/>
+            </depends>
+            <install>Demo_Lesson9DocForReportApi.regTab();</install>
+        </script>
+    </dbData>
+</class>

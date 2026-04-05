@@ -1,0 +1,17 @@
+{
+  "entities" : { },
+  "depends" : {
+    "bs" : {
+      "version" : "1.0.0"
+    },
+    "gds" : {
+      "version" : "1.0.0"
+    },
+    "btk" : {
+      "version" : "1.0.0"
+    },
+    "rpl" : {
+      "version" : "1.0.0"
+    }
+  }
+}
